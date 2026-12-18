@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Game</title>
+  <style>
+    body {
+      font: 20px Arial;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Click Game</h1>
+  <p>Time: <span id="time">10</span></p>
+  <p>Score: <span id="score">0</span></p>
+  <button id="click">Click to start!</button>
+  <button id="restart">Restart</button>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10;
+    let gameStarted = false;
+    let countdown;
+
+    const scoreText = document.getElementById("score");
+    const timeText = document.getElementById("time");
+    const clickButton = document.getElementById("click");
+    const restartButton = document.getElementById("restart");
+
+    function countDown() {
+      timeLeft = timeLeft - 1;
+      timeText.textContent = timeLeft;
+
+      if (timeLeft === 0) {
+        clearInterval(countdown);
+        clickButton.disabled = true;
+      }
+    }
+
+    function addPoint() {
+      if (!gameStarted) {
+        gameStarted = true;
+        clickButton.textContent = "Click!";
+        countdown = setInterval(countDown, 1000);
+      }
+
+      if (timeLeft > 0) {
+        score = score + 1;
+        scoreText.textContent = score;
+      }
+    }
+
+    function restartGame() {
+      window.location.reload();
+    }
+
+    clickButton.addEventListener("click", addPoint);
+    restartButton.addEventListener("click", restartGame);
+  </script>
+</body>
+</html>
